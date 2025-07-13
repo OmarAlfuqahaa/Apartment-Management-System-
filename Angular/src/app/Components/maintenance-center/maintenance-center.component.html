@@ -1,0 +1,108 @@
+<app-maintenance-topbar></app-maintenance-topbar>
+
+<div class="maintenance-center-container">
+
+  <!-- 🔍 Filter Bar (Status + Date Sort) -->
+  <div class="filter-bar">
+    <!-- Status Filter -->
+    <div class="status-button-group">
+      <button 
+        *ngFor="let status of statusOptions"
+        (click)="setStatusFilter(status)"
+        [class.active-status]="statusFilter() === status">
+        {{ status }}
+      </button>
+    </div>
+
+    <!-- Date Sort Filter -->
+    <div class="sort-date-toggle">
+      <button 
+        (click)="setDateSort('newest')"
+        [class.active-date]="requestDateSort() === 'newest'">
+        📅 Newest
+      </button>
+      <button 
+        (click)="setDateSort('oldest')"
+        [class.active-date]="requestDateSort() === 'oldest'">
+        🕒 Oldest
+      </button>
+    </div>
+  </div>
+
+  <!-- 🧰 Requests Table -->
+  <div class="requests-table-container">
+
+    <table class="requests-table">
+      <thead>
+        <tr>
+          <th>Technician</th>
+          <th>Problem Type</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th>Created At</th>
+          <th>Proposed Cost</th>
+          <th>Confirmation Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let request of filteredRequests()">
+          <tr>
+            <!-- Technician -->
+            <td>{{ request.technician_name }}</td>
+
+            <!-- Problem Type -->
+            <td>{{ request.problemType }}</td>
+
+            <!-- Description -->
+            <td>{{ truncateText(request.description, 50) }}</td>
+
+            <!-- Status Badge -->
+            <td>
+              <span class="status-badge" [ngClass]="getStatusClass(request.status)">
+                {{ request.status | titlecase }}
+              </span>
+            </td>
+
+            <!-- Created At -->
+            <td>{{ request.createdAt | date: 'short' }}</td>
+
+            <!-- Proposed Cost -->
+            <td>
+              <span>
+                {{ request.proposedCost !== null ? (request.proposedCost | currency) : '—' }}
+              </span>
+            </td>
+
+            <!-- Confirmation Date -->
+            <td>
+              <span>
+                {{ request.confirmation_date ? (request.confirmation_date | date: 'short') : '—' }}
+              </span>
+            </td>
+
+            <!-- Actions -->
+            <td class="actions">
+              <ng-container *ngIf="request.status === 'Pending Confirmation'; else viewButton">
+                <button class="submit-btn" (click)="confirmProposal(request)">Accept</button>
+                <button class="reject-btn" (click)="rejectProposal(request)">Reject</button>
+              </ng-container>
+              <ng-template #viewButton>
+                <button 
+                  mat-stroked-button 
+                  color="primary" 
+                  class="details-btn"
+                  (click)="viewRequestDetails(request)">
+                  <i class="fas fa-eye"></i> View
+                </button>
+              </ng-template>
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ➕ Floating Create Button -->
+ 
+</div>

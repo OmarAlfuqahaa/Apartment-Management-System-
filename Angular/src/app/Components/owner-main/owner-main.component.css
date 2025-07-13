@@ -1,0 +1,88 @@
+/* Container stacks Payments over Messages and centers everything */
+.dashboard-widgets {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+    margin: 2rem 0;
+  }
+  
+  /* ─── Payments Section Styles ───────────────── */
+  .payments-section {
+    width: 100%;
+    max-width: 900px;      /* limits how wide the row can grow */
+    text-align: center;
+  }
+  .section-title {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+    color: #333;
+    font-weight: 600;
+  }
+  
+  /* Make each payment card larger & bolder */
+  .payments-summary {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+  }
+  .summary-card {
+    flex: 1;
+    min-width: 240px;
+    min-height: 180px;
+    background: #fff;
+    padding: 2rem 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .summary-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  }
+  .summary-card h4 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    color: #555;
+  }
+  .summary-card p {
+    font-size: 2.25rem;
+    margin: 0;
+    font-weight: bold;
+    color: #222;
+  }
+  /* Accent color bars */
+  .summary-card.due      { border-top: 6px solid #ffc107; }
+  .summary-card.overdue  { border-top: 6px solid #dc3545; }
+  .summary-card.completed{ border-top: 6px solid #28a745; }
+  
+  /* ─── Messages Section Styles ───────────────── */
+  .messages-section {
+    width: 240px;
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .messages-section:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  }
+  .messages-section .icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .messages-section .label {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #333;
+  }
+  .messages-section.messages {
+    border-top: 6px solid #007bff;
+  }
+  

@@ -1,0 +1,32 @@
+
+<app-dashboard-topbar></app-dashboard-topbar>
+
+<div class="dashboard-widgets">
+
+    <!-- ─── Payments Section ─────────────────── -->
+    <div class="payments-section">
+      <h2 class="section-title">Total Payments</h2>
+      <div class="payments-summary">
+        <div class="summary-card due">
+          <h4>Total Due</h4>
+          <p>{{ totalDueAmount | currency:'USD':'symbol' }}</p>
+        </div>
+        <div class="summary-card overdue">
+          <h4>Total Overdue</h4>
+          <p>{{ totalOverdueAmount | currency:'USD':'symbol' }}</p>
+        </div>
+        <div class="summary-card completed">
+          <h4>Total Completed</h4>
+          <p>{{ totalCompletedAmount | currency:'USD':'symbol' }}</p>
+        </div>
+      </div>
+    </div>
+  
+    <!-- ─── Messages Box ─────────────────────── -->
+    <div class="messages-section nav-card messages" routerLink="/owner-dashboard/messages">
+      <span class="icon">✉️</span>
+      <span class="label">Messages</span>
+    </div>
+  
+  </div>
+  

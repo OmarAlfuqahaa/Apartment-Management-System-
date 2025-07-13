@@ -1,0 +1,97 @@
+<app-find-technician-topbar></app-find-technician-topbar>
+
+<div class="technician-list-table">
+  <!-- Category Filter Chips -->
+  <div class="category-chips">
+    <button
+      *ngFor="let category of jobCategories"
+      (click)="applyCategoryFilter(category)"
+      [class.selected]="selectedCategory === category"
+    >
+      {{ category }}
+    </button>
+    <button *ngIf="selectedCategory" class="clear-chip" (click)="clearCategoryFilter()">
+      Clear Filter
+    </button>
+  </div>
+
+  <!-- Filter Bar (Only Name Input Now) -->
+  <div class="filter-bar">
+    <input
+      type="text"
+      [(ngModel)]="filters.name"
+      placeholder="Search by name"
+      aria-label="Filter by name"
+    />
+    <div class="filter-actions">
+      <button (click)="applyFilters()">Apply Filters</button>
+      <button class="reset" (click)="resetFilters()">Reset</button>
+    </div>
+  </div>
+
+  <!-- Technician Table -->
+  <div class="table-container" *ngIf="technicians.length > 0">
+    <table class="custom-technician-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Job</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Facebook</th>
+          <!-- Removed Rating column header -->
+          <th>Member Since</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let tech of technicians">
+          <td>
+            {{ tech.full_name }}
+            <span *ngIf="tech.is_verified" class="verified-badge">
+              <i class="bi bi-check-circle"></i> Verified
+            </span>
+          </td>
+          <td>{{ tech.job || 'General Technician' }}</td>
+          <td>
+            <a [href]="'mailto:' + tech.email">
+              {{ tech.email }}
+            </a>
+          </td>
+          <td>
+            <a [href]="'tel:' + tech.phone_number">
+              {{ tech.phone_number }}
+            </a>
+          </td>
+          <td>
+            <a *ngIf="tech.facebook_link" [href]="tech.facebook_link" target="_blank">
+              Profile
+            </a>
+          </td>
+          <!-- Removed Rating cell -->
+          <td>{{ tech.created_at | date: 'mediumDate' }}</td>
+          <td>
+            <button class="action-btn" (click)="requestMaintenance(tech)">
+              <i class="bi bi-tools"></i> Request
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!isLoading && technicians.length === 0">
+    <p>
+      <i class="bi bi-info-circle text-muted"></i><br />
+      No technicians found matching your criteria.
+    </p>
+    <button class="btn-link" (click)="resetFilters()">Clear Filters</button>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p>Loading technicians...</p>
+  </div>
+</div>

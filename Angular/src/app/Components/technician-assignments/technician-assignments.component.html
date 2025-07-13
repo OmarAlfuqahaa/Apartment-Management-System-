@@ -1,0 +1,124 @@
+<app-maintenance-topbar></app-maintenance-topbar>
+
+<div class="maintenance-assignments">
+
+  <!-- Filter Section -->
+  <div class="filter-bar">
+    <!-- Your existing filter logic here -->
+  </div>
+
+  <h2>Maintenance Assignments</h2>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="loading()">
+    <div class="spinner"></div>
+    <span>Loading assignments...</span>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-state" *ngIf="error()">
+    {{ error() }}
+    <button (click)="loadAssignments(getTechnicianIdNumber())">Retry</button>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!loading() && !error() && filteredAssignments.length === 0">
+    <p *ngIf="hasActiveFilters()">No assignments match your filters.</p>
+    <p *ngIf="!hasActiveFilters()">All caught up! No pending assignments.</p>
+    <button *ngIf="hasActiveFilters()" (click)="resetFilters()">Clear filters</button>
+  </div>
+
+  <!-- Assignments Table -->
+  <div class="assignments-container" *ngIf="!loading() && !error() && filteredAssignments.length > 0">
+    <table class="assignments-table">
+      <thead>
+        <tr>
+          <th>Tenant</th>
+          <th>Problem Type</th>
+          <th>Description</th>
+          <th>Request Date</th>
+          <th>Proposed Cost</th>
+          <th>Confirmation Date & Time</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let assignment of filteredAssignments; trackBy: trackByRequestId">
+
+          <!-- Tenant Contact -->
+          <td>
+            <ng-container *ngIf="assignment.user?.id && assignment.user?.name; else noUser">
+              <button class="contact-btn"
+                      (click)="contactUser(assignment.user!.id!, assignment.id!)">
+                <i class="fas fa-comment-alt"></i> {{ assignment.user!.name }}
+              </button>
+            </ng-container>
+            <ng-template #noUser>
+              <span>N/A</span>
+            </ng-template>
+          </td>
+
+          <!-- Problem Type -->
+          <td>{{ assignment.problem_type || 'General' }}</td>
+
+          <!-- Description -->
+<td class="description-cell">{{ assignment.description }}</td>
+
+          <!-- Request Date -->
+          <td>{{ formatDate(assignment.request_date) }}</td>
+
+          <!-- Proposed Cost -->
+          <td>
+            <ng-container *ngIf="assignment.status === 'Pending'; else showCost">
+              <input type="number"
+                     [(ngModel)]="assignment.proposed_cost"
+                     min="0"
+                     placeholder="Cost"
+                     style="width: 70px;" />
+            </ng-container>
+            <ng-template #showCost>
+              {{ assignment.proposed_cost !== null && assignment.proposed_cost !== undefined
+                  ? (assignment.proposed_cost | currency)
+                  : '-' }}
+            </ng-template>
+          </td>
+
+          <!-- Confirmation Date & Time -->
+          <td>
+            <ng-container *ngIf="assignment.status === 'Pending'; else showDateTime">
+              <input type="date"
+                     [(ngModel)]="assignment.confirmation_date"
+                     name="confirmationDate{{ assignment.id }}"
+                     style="width: 130px; margin-right: 5px;" />
+              <input type="time"
+                     [(ngModel)]="assignment.confirmation_time"
+                     name="confirmationTime{{ assignment.id }}"
+                     style="width: 100px;" />
+            </ng-container>
+            <ng-template #showDateTime>
+              {{ formatDateTime(assignment.confirmation_date) }}
+            </ng-template>
+          </td>
+
+          <!-- Action Buttons -->
+          <td class="actions">
+            <ng-container *ngIf="assignment.status === 'Pending'">
+              <button class="submit-btn"
+                      (click)="submitProposal(assignment)"
+                      [disabled]="isProcessing(assignment.id)">
+                Submit
+              </button>
+              <button class="reject-btn"
+                      (click)="respondToRequest(assignment.id, 'Rejected', $event)"
+                      [disabled]="isProcessing(assignment.id)">
+                Reject
+              </button>
+            </ng-container>
+          </td>
+
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
